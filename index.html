@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tosyali Algérie - overhead crane</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- مكتبة تصوير الصفحة -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="overlay">
+        <h1>Tosyali Algérie</h1>
+        <p>Checklist - overhead crane</p>
+    </div>
+</header>
+
+<div class="container" id="report">
+
+    <div class="topbar">
+        <div class="brand">
+            <img src="photo/logots.svg" alt="logots.png">
+            <div>
+                <h2>Tosyali Algérie</h2>
+                <span>Service Levage & Sécurité</span>
+            </div>
+        </div>
+
+        <div class="date-box">
+            Inspection Quotidienne
+        </div>
+    </div>
+
+    <div class="section-title">Informations Opérateur</div>
+
+    <div class="info">
+        <div>
+            <label>Operator name</label>
+            <input type="text" id="nom" placeholder="name">
+        </div>
+
+        <div>
+            <label>Date</label>
+            <input type="date" id="date">
+        </div>
+
+        <div>
+            <label>shift</label>
+            <SHOW type="text" placeholder="SHIFT..">
+            <td><select><option>A</option><option>B</option><option>C</option><option>D</option></select></td>
+
+        </div>
+
+        <div>
+            <label>crane</label>
+            <td><select><option>SCH3</option><option>SCH4</option></select></td>
+        </div>
+    </div>
+
+    <div class="section-title">Équipements & Contrôle</div>
+
+    <table>
+        <tr>
+            <th>Équipement</th>
+            <th>État</th>
+        </tr>
+
+        <tr><td>cable / الكابل</td><td><select><option>OK</option><option>Not ok</option></select></td></tr>
+
+        <tr><td>Move / الحامل </td><td><select><option>OK</option><option>Not ok</option></select></td></tr>
+
+        <tr><td>E.S Bouton / قفل الطوارئ</td><td><select><option>OK</option><option>Not ok</option></select></td></tr>
+
+        <tr><td>Radio / الراديو</td><td><select><option>OK</option><option>Not ok</option></select></td></tr>
+
+        <tr><td>Brake / المكبح</td><td><select><option>OK</option><option>Not ok</option></select></td></tr>
+
+        <tr><td>Hoorn / البوق</td><td><select><option>OK</option><option>Not ok</option></select></td></tr>
+        <tr><td>stop switch / حساس التوقف</td><td><select><option>OK</option><option>Not ok</option></select></td></tr>
+        <tr><td>Controller / وحدة التحكم</td><td><select><option>OK</option><option>Not ok</option></select></td></tr>
+        
+    </table>
+
+    <div class="section-title">Observations</div>
+
+    <textarea rows="5" placeholder="Ajouter les remarques..."></textarea>
+
+    <div class="buttons">
+        <button class="share-btn" onclick="shareChecklist()">Partager WhatsApp</button>
+    </div>
+
+</div>
+
+<footer class="footer">
+© Tosyali Algérie - Checklist Digital
+</footer>
+
+<script>
+async function shareChecklist(){
+
+    const report = document.getElementById("report");
+
+    const canvas = await html2canvas(report, {
+        scale:2
+    });
+
+    canvas.toBlob(async function(blob){
+
+        const file = new File(
+            [blob],
+            "Checklist_Tosyali.png",
+            {type:"image/png"}
+        );
+
+        if(navigator.canShare && navigator.canShare({files:[file]})){
+
+            await navigator.share({
+                title:"Checklist Pont Roulant",
+                text:"Rapport Checklist Tosyali",
+                files:[file]
+            });
+
+        }else{
+            alert("Votre téléphone ne supporte pas le partage direct.");
+        }
+
+    });
+}
+</script>
+
+</body>
+</html>
